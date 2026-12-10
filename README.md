@@ -36,8 +36,11 @@ pip3 install --break-system-packages --upgrade yt-dlp
 
 **/etc/crontab**:
 ```cron
-# delete downloaded videos (disk space)
-0 5 * * * www-data find /var/www/html/videos/ -type f -name "*.mp4" -delete
+# delete downloaded videos older than 7 days (disk space)
+0 5 * * * www-data find /var/www/html/videos/ /var/www/html/videos_low/ -type f -name "*.mp4" -mtime +6 -delete
+5 5 * * * www-data find /var/www/html/videos/ /var/www/html/videos_low/ -type f -name "*.mkv" -mtime +6 -delete
+# delete leftover partial downloads older than 7 days
+10 5 * * * www-data find /var/www/html/videos/ /var/www/html/videos_low/ -type f -name "*.part" -mtime +6 -delete
 # regular yt-dlp upgrade (YouTube changes often)
 */15 * * * * root yt-dlp --update-to master
 ```

@@ -33,7 +33,8 @@ function isLowQualityTime() {
 }
 
 function yt_dlp_base_command() {
-    $command = "yt-dlp --js-runtimes deno:" . DENO_PATH . " ";
+    // --no-mtime: file mtime = download time (cron deletes old videos by mtime)
+    $command = "yt-dlp --no-mtime --js-runtimes deno:" . DENO_PATH . " ";
     if (COOKIES_FILE) {
         $escaped_cookies_file = escapeshellarg(COOKIES_FILE);
         $command .= " --cookies " . $escaped_cookies_file . " ";
